@@ -1032,6 +1032,20 @@ caps, real-quote-only entries, all gates, DT_PAUSED. Cash can now go negative - 
   gapped +5-8%) and 11-20 close (MU/NVDA into the Huang-reinstatement Monday). At IV 1.5x RV the over-cap tickets were +$15,331 on
   $18,234; the other three trigger nights lost. Caveat measured the same night: the two REAL fills on 11-05 (AAPL, SMCI pairs) lost
   16-17% while the model said +3% / +25% at 1.5x - the model is ~20+ points too kind at the open. So: two events, real-price unknown.
+- **Hindsight check (user 11-28 "were there any hindsight biases towards the +15k"):** yes. The +$15k counted 22 tickets on 11-05,
+  but the engine allows max 2 pairs/night: with that rule it is +$9,241 at 1.5x, and **+$82 without 11-05 and 11-20**. Also: the
+  11-20 tickets were held over a weekend but priced as one night; post-crash short-dated IV is likely > 1.5x; the backtest sells
+  at the opening print (real exits are >= 09:46 ET at the bid); November was picked after seeing it (4-year trigger at 1.5x: -2%).
+  Do not quote the +$15k without these caveats - "the cap cost us profit" is NOT shown.
+
+### CHEAP-VOLATILITY STRANGLE - paper forward test from 2026-11-28 (user: "yes set it up") - `research/volc_engine.py`
+Idea: high-volatility names (MU-type, RV30 >= 60%) only pay a premium buyer if the options are priced BELOW the moves that follow.
+vrp_quotes.py found 2-week options at 0.64x forward RV (a crash window - a lead, not proof). Rules fixed BEFORE more data (do not
+tune on results): 0.2-sigma call + put, Friday 10-16 days out; entry at 15:50 ET only if both legs have real quotes, spreads <= 10%,
+max-leg IV_ask/RV30 <= 0.90, no earnings through expiry, lowest IV ratio first, max 1 new pair/night, 2 open, one per name; exit
+at the real bid +50% / -50% / 5th session. `strategy=volstrangle`, `book=paper`, one row per leg. Added to the 09:15 ET scheduled
+task (step 8). **Review at 20 closed pairs: keep only if real-fill P&L >= 0 AND median IV_ask / forward RV < 1 on its entries.**
+First run (Sat 11-28): AVGO/MRVL/MU blocked by earnings (12-10 / 12-01 / 12-16), CRDO no verified date.
 
 ### Calendar fixes, Thanksgiving week 2026
 - **11-25:** the 1-day ticket and strangle engines computed the next session without holidays (Thanksgiving was "tomorrow") -
