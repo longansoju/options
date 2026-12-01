@@ -1047,6 +1047,13 @@ at the real bid +50% / -50% / 5th session. `strategy=volstrangle`, `book=paper`,
 task (step 8). **Review at 20 closed pairs: keep only if real-fill P&L >= 0 AND median IV_ask / forward RV < 1 on its entries.**
 First run (Sat 11-28): AVGO/MRVL/MU blocked by earnings (12-10 / 12-01 / 12-16), CRDO no verified date.
 
+### DAY TRADES RESUMED 2026-12-01, with caution (user: "you can resume day trades as well. but do them with caution")
+`DT_PAUSED = False`. Caution settings (each from existing evidence, none fitted to new data): **max 1 open** (`bankroll.MAX_OPEN`,
+was 2); **premium <= $1,000** even though the paper book is uncapped (the user's long-standing budget; the uncap review found
+bigger tickets add dollars of the same loss); **real spread <= 8%** (`DT_MAX_SPREAD`, was 10% - the 11-13 live split: <= 8%
+10 trades 60% win +$116, > 8% 1 win in 11). Rules, gates and exits otherwise unchanged (+20 / -20 on the bid / 120 min / 15:45).
+**Stop rule: re-pause if the resumed day trades are down more than $300 on real fills, or review at 10 trades, whichever first.**
+
 ### Z0 SLOT ON TUESDAYS / THURSDAYS - from 2026-12-01 (user: "short expiry trades should still be available ... be more versatile")
 The ZDAILY names list Mon/Wed/Fri expiries only, so the Z0 slot sat idle every Tue/Thu. Now (`ZEXP`/`ZEXTRA` in
 `research/daytrade_engine.py`) on those days it buys the NEXT listed expiry (1 session out) with the same trigger (first confirmed

@@ -29,7 +29,8 @@ EARN = {k: dt.date.fromisoformat(v) for k, v in config.DAYTRADE_EARNINGS.items()
 NEXT_SESSION = pd.Timestamp(np.busday_offset(TODAY, 1, roll='forward')).date()
 BUDGET, TGT, STOP, MAXHOLD = 1000.0, 0.20, 0.20, 120   # pen-test 10-06; BUDGET is now only the ceiling - see dt_budget()
 MAXN = 10**6          # no daily cap (user decision 2026-10-07); still one trade per name per day
-DT_PAUSED = True      # 11-24 user: "pause the day trades, keep the rest running" - 2-week day trades are NOT entered; signals that would
+DT_PAUSED = False     # 12-01 user: "you can resume day trades as well. but do them with caution" -> resumed with: max 1 open, premium <= $1,000 (even with the book uncapped), spread <= 8%.
+                      # 11-24 user: "pause the day trades, keep the rest running" - 2-week day trades are NOT entered; signals that would
                       # have been taken are printed as PAUSED with their real-quote contract (forward record). The Z0 same-day slot keeps running.
 PRE = pd.read_pickle('sweep_pre.pkl')
 ST = f'dt_state_{TODAY}.json'
@@ -74,7 +75,8 @@ def quote_buy(occ, S, Sq, T, rv, model, sa=None):
 
 MAX_SPREAD = 0.25   # 11-11 data-quality guard: a quote whose spread is > 25% of mid is not a tradeable market (COHR 11-11: 3.80/7.50 = 65%, vol 6 ->
                     # -45% at entry, -$374). Skip that strike. A tighter cap (15%) is pending the user's decision and the quote-log test.
-DT_MAX_SPREAD = 0.10   # 11-13 week review (user: "make the required improvements"): 2-week day trades need a real quote with a spread
+DT_MAX_SPREAD = 0.08   # 12-01 caution: 8% (11-13 live split: spread <= 8% 10 trades 60% win +$116; > 8% 1 win in 11). Was 0.10:
+                       # 11-13 week review (user: "make the required improvements"): 2-week day trades need a real quote with a spread
                        # <= 10% of mid (= config.MAX_BID_ASK_SPREAD_PCT, the system's original liquidity filter). research/spread_stop.py:
                        # the +20/-20 rule loses about one point per point of spread (4% -3.0%, 8% -6.4%, 12% -10.6%, 16% -14.7%); live Nov:
                        # spread <= 8% 10 trades 60% win +$116, > 8% 11 trades 1 win -$812. Z0 same-day tickets keep the 25% guard.
@@ -104,7 +106,7 @@ def dt_budget(st):
         book = pd.read_csv('/home/user/options/data/recommendations.csv')
         booked = set(book[(book.status == 'open')].occ_code)
         unbooked = sum(p['prem'] for o, p in st['pos'].items() if o not in booked)
-        return min(1e9 if bankroll.UNCAPPED else BUDGET, bankroll.budget('daytrade', book, unbooked=unbooked, open_now=len(st['pos'])))
+        return min(BUDGET, bankroll.budget('daytrade', book, unbooked=unbooked, open_now=len(st['pos'])))
     except Exception:
         return 0.0      # cannot read the book -> no new entries
 
