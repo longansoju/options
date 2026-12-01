@@ -1047,6 +1047,13 @@ at the real bid +50% / -50% / 5th session. `strategy=volstrangle`, `book=paper`,
 task (step 8). **Review at 20 closed pairs: keep only if real-fill P&L >= 0 AND median IV_ask / forward RV < 1 on its entries.**
 First run (Sat 11-28): AVGO/MRVL/MU blocked by earnings (12-10 / 12-01 / 12-16), CRDO no verified date.
 
+### Z0 SLOT ON TUESDAYS / THURSDAYS - from 2026-12-01 (user: "short expiry trades should still be available ... be more versatile")
+The ZDAILY names list Mon/Wed/Fri expiries only, so the Z0 slot sat idle every Tue/Thu. Now (`ZEXP`/`ZEXTRA` in
+`research/daytrade_engine.py`) on those days it buys the NEXT listed expiry (1 session out) with the same trigger (first confirmed
+OR break of the day on a ZDAILY name), strike rule (1.0-1.5 sigma to expiry), real-quote / 25% spread guards and exits
+(+100% / -50% / flat by 15:45 - never held overnight). Uncapped like the rest of the paper book. Same review as the slot (20 tickets).
+Untested variant: the 1-session-out option decays more slowly intraday than a same-day one, but costs more; judge it on its own rows.
+
 ### Calendar fixes, Thanksgiving week 2026
 - **11-25:** the 1-day ticket and strangle engines computed the next session without holidays (Thanksgiving was "tomorrow") -
   META's 1-day ticket was rejected "no expiry on 11-26". Both now pass the NYSE holiday list to `busday_offset`; re-run gave the

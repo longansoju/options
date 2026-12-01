@@ -125,16 +125,25 @@ def gates(p, kind, sym):
     return b
 
 
-def z_left(ts): return max(CLOSE_MIN - (ts.hour * 60 + ts.minute), 0) / 390 / 252
+# 12-01 (user: "short expiry trades should still be available ... be more versatile"): on Tue/Thu there is no same-day
+# expiry for the ZDAILY names, so the Z0 slot buys the NEXT listed Mon/Wed/Fri expiry (1 session out) with the same trigger,
+# strike rule and exits (+100% / -50% / flat by 15:45 - still an intraday trade, never held overnight).
+ZEXP = TODAY
+while ZEXP.weekday() not in ZDAYS or ZEXP.isoformat() in ('2026-12-25', '2027-01-01', '2027-01-18', '2027-02-15'):
+    ZEXP += dt.timedelta(days=1)
+ZEXTRA = int(np.busday_count(TODAY, ZEXP, holidays=['2026-12-25', '2027-01-01', '2027-01-18', '2027-02-15']))
+
+
+def z_left(ts): return (max(CLOSE_MIN - (ts.hour * 60 + ts.minute), 0) / 390 + ZEXTRA) / 252
 
 
 def z_pick(sym, S, kind, ts, rv, cap, Sq=None, sa=None):
     T = max(z_left(ts), 1e-6); sd = rv * math.sqrt(T); sg = 1 if kind == 'call' else -1
     step = 10.0 if S >= 1000 else 5.0 if S >= 500 else 2.5 if S >= 100 else 1.0
     for f in (1.0, 1.25, 1.5):
-        K = oq.snap(sym, TODAY, (math.ceil if sg == 1 else math.floor)(S * math.exp(sg * f * sd) / step) * step, 'up' if sg == 1 else 'down')
+        K = oq.snap(sym, ZEXP, (math.ceil if sg == 1 else math.floor)(S * math.exp(sg * f * sd) / step) * step, 'up' if sg == 1 else 'down')
         if abs(math.log(K / S)) / sd > 1.6: continue   # 11-05: the listed-strike snap pushed META to 1.85 sigma - keep the slot at ~1.0-1.5
-        occ = f"{sym}{TODAY.strftime('%y%m%d')}{'C' if kind == 'call' else 'P'}{int(round(K * 1000)):08d}"
+        occ = f"{sym}{ZEXP.strftime('%y%m%d')}{'C' if kind == 'call' else 'P'}{int(round(K * 1000)):08d}"
         f_ = quote_buy(occ, S, Sq or S, T, rv, bs(S, K, T, rv, kind) * 100, sa); prem = f_['prem']
         if f_['src'] == 'model': continue                      # 11-13: no real quote -> no ticket (11-12: NVDA261112C00170000 did not exist)
         if f_.get('spread', 0) > MAX_SPREAD: continue
@@ -259,7 +268,7 @@ while True:
                         continue
                     Sq = float(x.C[x.index <= x.index[-1] - pd.Timedelta(minutes=oq.DELAY_MIN)].iloc[-1]) if (x.index <= x.index[-1] - pd.Timedelta(minutes=oq.DELAY_MIN)).any() else px
                     sa = (lambda m, x=x, px=px: float(x.C[x.index <= x.index[-1] - pd.Timedelta(minutes=m)].iloc[-1]) if (x.index <= x.index[-1] - pd.Timedelta(minutes=m)).any() else px)
-                    if s in ZDAILY and TODAY.weekday() in ZDAYS and 'z' not in st and not (EARN.get(s) and TODAY <= EARN[s] <= NEXT_SESSION):
+                    if s in ZDAILY and 'z' not in st and not (EARN.get(s) and TODAY <= EARN[s] <= NEXT_SESSION):
                         try:
                             book = pd.read_csv('/home/user/options/data/recommendations.csv')
                             booked = set(book[book.status == 'open'].occ_code)
@@ -269,7 +278,7 @@ while True:
                             zc = None
                         if zc:
                             st['z'] = dict(sym=s, kind=kind, K=zc['K'], prem=zc['prem'], rv=p['rv'], ivx=zc['ivx'], src=zc['src'], ts=x.index[-1].isoformat(), px=px, occ=zc['occ'])
-                            ev.append(f"*** Z0 ENTRY {s} {kind.upper()} {zc['occ']} ~${zc['prem']:.0f} (same-day, {zc['sig']:.2f} remaining-session sigma, RV {p['rv']:.0%}) | "
+                            ev.append(f"*** Z0 ENTRY {s} {kind.upper()} {zc['occ']} ~${zc['prem']:.0f} ({'same-day' if ZEXTRA == 0 else 'expiry ' + ZEXP.isoformat()}, {zc['sig']:.2f} sigma to expiry, RV {p['rv']:.0%}) | "
                                       f"{s} {px:.2f} broke OR {'high' if kind == 'call' else 'low'} {hi if kind == 'call' else lo:.2f}, held {run}m, relvol {rv_:.2f}x | "
                                       f"gates NOT applied (tiny slot) | exits +100% ${zc['prem']*2:.0f} / -50% ${zc['prem']*0.5:.0f} / 15:45{vflag}\n      {zc['note']}")
                     g = gates(p, kind, s)
