@@ -1595,3 +1595,18 @@ a genuine fundamental catalyst (not just a technical flag), and RSI still with r
 3. **Re-verify "known" facts (especially estimated earnings dates) when the live data
    stops matching the story** — an assumption that blocked a name last week should be
    re-checked, not carried forward silently, once the tape contradicts it.
+
+### Trend-hold faster switch (user 12-03: "run the trend-hold faster switch backtest") - `research/trend_switch.py` - PENDING the user
+Trigger: the 11-27 -> 12-03 chip rebound (SMH +7%, MU/MRVL/DELL/COHR/NBIS +16-29%) with SMH still ~11% under its 50d MA, so
+trend-hold stayed off. 200 gated 20d-breakout calls with vol >= 1.5x, 5y daily, 2-week 0.2-sigma, trailing exit, 4% friction.
+Rule fixed BEFORE running: adopt a faster switch only if the trades it ADDS are positive at IV 1.15x in both halves and >= 3 of 5 years.
+| switch | n | IV 1.15x (IS / OOS) | added trades (>fast MA, <50d) |
+|---|---|---|---|
+| SMH > 50d (current) | 156 | +7.9% (+5.9 / +10.2) | - |
+| SMH > 20d | 167 | +13.3% (+10.7 / +16.3) | n=23, +45.1% (+16.4 / +71.4), 4/4 years +, win 35% |
+| SMH > 10d | 166 | +13.5% (+11.4 / +15.7) | n=29, +12.9% (+7.3 / +18.9), 4/5 years + (2026 -8%) |
+Both PASS the pre-set rule, but the added trades are three fat-tail winners: without the best 3 they are -13.4% (20d) / -18.8%
+(10d) (AVGO 2024-12 +680%, MRVL 2024-12 +352%, GOOGL 2023-05 +274%); median -54%. Odd sign: IV 1.15x scores above IV=RV in the
+added set - the trailing exit on a fat-tailed few, not a real effect. Read: plausible, thin. Options put to the user: keep 50d,
+or forward-test the 20d switch as a separately tagged trend-hold variant (paper). SMH 12-03: 471.67 vs 10d 443.92 / 20d 459.95 /
+50d 527.99 -> a 20d switch would be ON now.
