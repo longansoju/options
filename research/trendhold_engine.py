@@ -11,6 +11,10 @@ Exit (the adopted swing/momentum trailing exit), checked each session on the day
   -50% stop; once the premium has been +50%, exit when its value falls 30% from the peak;
   otherwise out at the close when <= 2 business days to expiry. Stop is checked before trail.
 Backtest caveats: n=55, picked from ~40 cuts, a 2025-26 chip bull market - a forward test.
+FAST-SWITCH VARIANT (user 12-03 "go with option 2", research/trend_switch.py): `python trendhold_engine.py fast`
+  strategy=trendhold20, book=paper, separate stats. Identical rules EXCEPT the switch: enters only while SMH is ABOVE its
+  20-day MA but BELOW its 50-day MA (exactly the trades a 20d switch adds; above the 50d the main engine trades). Max 1 open.
+  Backtest: added trades n=23, +45% at 1.15x RV but -13% without the best 3 (fat tail, median -54%). Review at 10 exits.
 State (peak premium per position) is kept in research/trendhold_state.json so it survives resets."""
 import sys, os, json, math, datetime as dt, warnings
 warnings.filterwarnings('ignore')
@@ -23,7 +27,9 @@ from analysis import bankroll   # November $1,000 cash book (user 11-01)
 STATE = '/home/user/options/research/trendhold_state.json'
 SYMS = config.FOCUS_AI_SEMI_IT + config.DAYTRADE_EXPANSION
 EARN = {k: dt.date.fromisoformat(v) for k, v in config.DAYTRADE_EARNINGS.items()}
-BUDGET, MAXN, SIG = 1000.0, 1, 0.2   # 11-01: max 1 open, <= 50% of November equity (bankroll.py)
+BUDGET, MAXN, SIG = 1000.0, 1, 0.2
+FAST = len(sys.argv) > 1 and sys.argv[1] == 'fast'
+STRAT, TAG = ('trendhold20', 'TH20') if FAST else ('trendhold', 'TH')   # 11-01: max 1 open, <= 50% of November equity (bankroll.py)
 
 
 def N(x): return 0.5 * (1 + math.erf(x / math.sqrt(2)))
@@ -46,7 +52,7 @@ def run():
     now = pd.Timestamp.now(tz='America/New_York'); today = now.date()
     st = json.load(open(STATE)) if os.path.exists(STATE) else {}
     book = pd.read_csv('/home/user/options/data/recommendations.csv')
-    openr = book[(book.strategy == 'trendhold') & (book.status == 'open') & (book.book == 'paper')]
+    openr = book[(book.strategy == STRAT) & (book.status == 'open') & (book.book == 'paper')]
     frames = {}
     for _, r in openr.iterrows():                                     # ---- exits
         s = r.symbol; d = frames.setdefault(s, er.daily_frame(s, '6mo'))
@@ -67,16 +73,17 @@ def run():
         if out:
             r_, why = out
             q = oq.fill(r.occ_code, 'sell', float(bar.C), oq.spot_at(s) or float(bar.C), rv=rv, T=T, patient=True, spot_at_age=lambda m_, s_=r.symbol: oq.spot_at(s_, m_))
-            print(f"*** TH EXIT {r.occ_code} | {s} {float(bar.C):.2f} | ~${(1 + r_) * p0 * 100:.0f} vs entry ${r.entry_premium:.0f} ({r_:+.0%}) | {why} | "
+            print(f"*** {TAG} EXIT {r.occ_code} | {s} {float(bar.C):.2f} | ~${(1 + r_) * p0 * 100:.0f} vs entry ${r.entry_premium:.0f} ({r_:+.0%}) | {why} | "
                   + (f"real bid now: [{q['note']}] (book the rule's level if the stop/trail fired intraday; the bid if it is the 2-DTE close)" if q else 'NO QUOTE - model price (flag price_source=model)'))
             st.pop(key, None)
         else:
             st[key] = {'peak': peak}
-            print(f"   TH hold {r.occ_code} | {s} {float(bar.C):.2f} | ~${(1 + close) * p0 * 100:.0f} ({close:+.0%}) | peak {'none' if peak is None else f'+{peak:.0%}'} | {bd} bd to expiry")
-    smh = er.daily_frame('SMH', '1y'); smh_up = float(smh.C.iloc[-1]) > float(smh.C.rolling(50).mean().iloc[-1])
-    print(f"[{now:%H:%M}ET] trend-hold scan | SMH {float(smh.C.iloc[-1]):.2f} vs 50d MA {float(smh.C.rolling(50).mean().iloc[-1]):.2f} -> {'UP' if smh_up else 'DOWN (no entries)'}")
+            print(f"   {TAG} hold {r.occ_code} | {s} {float(bar.C):.2f} | ~${(1 + close) * p0 * 100:.0f} ({close:+.0%}) | peak {'none' if peak is None else f'+{peak:.0%}'} | {bd} bd to expiry")
+    smh = er.daily_frame('SMH', '1y'); m50, m20 = float(smh.C.rolling(50).mean().iloc[-1]), float(smh.C.rolling(20).mean().iloc[-1]); sp = float(smh.C.iloc[-1])
+    smh_up = (m20 < sp <= m50) if FAST else sp > m50
+    print(f"[{now:%H:%M}ET] {'trend-hold FAST (20d switch) scan' if FAST else 'trend-hold scan'} | SMH {sp:.2f} vs 20d MA {m20:.2f} / 50d MA {m50:.2f} -> {'ON' if smh_up else 'OFF (no entries)'}")
     held = set(openr.symbol)
-    recent = {r.symbol for r in book[book.strategy == 'trendhold'].itertuples()
+    recent = {r.symbol for r in book[book.strategy == STRAT].itertuples()
               if np.busday_count(dt.date.fromisoformat(r.created_date), today) < 5}
     n = 0
     for s in SYMS:                                                    # ---- entries
@@ -88,7 +95,7 @@ def run():
         if S > float(d.H.iloc[-21:-1].max()):
             try:
                 S, _age = er.live_price(s)   # 11-02: price the entry off the live 1m print, not the 5m-rebuilt bar
-                if _age > er.STALE_SPOT_MIN: print(f"   TH signal {s} REJECTED: spot print {_age:.0f} min old - stale data"); continue
+                if _age > er.STALE_SPOT_MIN: print(f"   {TAG} signal {s} REJECTED: spot print {_age:.0f} min old - stale data"); continue
             except Exception: pass
         hi20 = float(d.H.iloc[-21:-1].max())
         if S <= hi20: continue
@@ -100,7 +107,7 @@ def run():
         rsi = float(100 - 100 / (1 + g.iloc[-1] / l.iloc[-1])); w = whipsaw_stats(c.iloc[:-1])
         exp = today + dt.timedelta(days=(4 - today.weekday()) % 7 + 14)
         if (exp - today).days < 3: exp += dt.timedelta(days=7)
-        if not smh_up: why.append('SMH below 50d MA')
+        if not smh_up: why.append('SMH not between its 20d and 50d MA' if FAST else 'SMH below 50d MA')
         if volx < 1.5: why.append(f'volume {volx:.2f}x < 1.5x')
         if w['chop']: why.append(f"whipsaw {w['up5']}/{w.get('down5', w.get('dn5'))}")
         if ct3 < 0: why.append(f'counter-trend 3d {ct3:+.1f}%')
@@ -113,16 +120,16 @@ def run():
         q = oq.fill(f"{s}{exp.strftime('%y%m%d')}C{int(round(K * 1000)):08d}", 'buy', S, oq.spot_at(s) or S, rv=rv, T=T, patient=True, spot_at_age=lambda m_, s_=s: oq.spot_at(s_, m_)) if S > hi20 else None
         p = q['prem'] if q else mp
         qsrc = (f"REAL ASK [{q['note']}] IVbid {q['iv_bid'] or q['iv_ask'] or rv:.3f}" if q else f"NO QUOTE - model ${mp:.0f} (flag price_source=model)")
-        cap = min(1e9 if bankroll.UNCAPPED else BUDGET, bankroll.budget('trendhold', open_now=len(openr) + n))
+        cap = min(1e9 if bankroll.UNCAPPED else BUDGET, bankroll.budget(STRAT, open_now=len(openr) + n))
         if p > cap: why.append(f'call ${p:.0f} > ${cap:.0f} (November book: 50% of equity, within cash, max 1 open)')
         tag = f"{s} {S:.2f} > 20d high {hi20:.2f} | vol {volx:.2f}x | 3d {ct3:+.1f}% | RSI {rsi:.0f} | RV30 {rv:.0%}"
-        if why: print(f"   TH signal {tag} REJECTED: {'; '.join(why)}"); continue
-        if n >= MAXN: print(f"   TH signal {tag} SKIPPED: max {MAXN} new per night"); continue
+        if why: print(f"   {TAG} signal {tag} REJECTED: {'; '.join(why)}"); continue
+        if n >= MAXN: print(f"   {TAG} signal {tag} SKIPPED: max {MAXN} new per night"); continue
         occ = f"{s}{exp.strftime('%y%m%d')}C{int(round(K * 1000)):08d}"
-        print(f"*** TH ENTRY {s} CALL {occ} ${p:.0f} ({SIG} sigma) | {tag} | exits -50% stop / trail 30% after +50% / 2 DTE ({exp})\n      {qsrc}")
+        print(f"*** {TAG} ENTRY {s} CALL {occ} ${p:.0f} ({SIG} sigma) | {tag} | exits -50% stop / trail 30% after +50% / 2 DTE ({exp})\n      {qsrc}")
         n += 1
     json.dump(st, open(STATE, 'w'), indent=1)
-    if n == 0: print('   no trend-hold entry tonight')
+    if n == 0: print(f"   no {'fast-switch ' if FAST else ''}trend-hold entry tonight")
 
 
 if __name__ == '__main__':

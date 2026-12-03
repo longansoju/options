@@ -1607,6 +1607,8 @@ Rule fixed BEFORE running: adopt a faster switch only if the trades it ADDS are 
 | SMH > 10d | 166 | +13.5% (+11.4 / +15.7) | n=29, +12.9% (+7.3 / +18.9), 4/5 years + (2026 -8%) |
 Both PASS the pre-set rule, but the added trades are three fat-tail winners: without the best 3 they are -13.4% (20d) / -18.8%
 (10d) (AVGO 2024-12 +680%, MRVL 2024-12 +352%, GOOGL 2023-05 +274%); median -54%. Odd sign: IV 1.15x scores above IV=RV in the
-added set - the trailing exit on a fat-tailed few, not a real effect. Read: plausible, thin. Options put to the user: keep 50d,
-or forward-test the 20d switch as a separately tagged trend-hold variant (paper). SMH 12-03: 471.67 vs 10d 443.92 / 20d 459.95 /
+added set - the trailing exit on a fat-tailed few, not a real effect. Read: plausible, thin. **User chose 12-03 ("go with option 2"): forward-test it as a
+separate paper variant** - `python research/trendhold_engine.py fast`, strategy=trendhold20 (prints TH20 ENTRY/EXIT), run at 15:50
+after the main trend-hold step; enters ONLY while SMH is above its 20d MA and below its 50d (the trades the faster switch adds),
+same entry gates / vehicle / trailing exit, max 1 open, kept out of the main trend-hold stats. Review at 10 exits. SMH 12-03: 471.67 vs 10d 443.92 / 20d 459.95 /
 50d 527.99 -> a 20d switch would be ON now.

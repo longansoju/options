@@ -19,8 +19,8 @@ import pandas as pd
 
 START, CAPITAL = "2026-11-02", 1000.0
 UNCAPPED = True   # user 11-28 "uncap the paper book": no premium / equity / cash ceilings; max-open counts and every quality rule stay
-CAP = {"daytrade": 0.25, "lottery": 0.10, "trendhold": 0.50, "zerodte": 0.02, "revticket": 0.05, "strangle": 0.10}   # strangle slot B 11-24: <= 10% of equity per pair, 1 pair; revticket: 11-21, tiered in the engine: <= 5% of equity at IV <= 1.0x RV30, 2.5% at 1.0-1.1x
-MAX_OPEN = {"daytrade": 1, "trendhold": 1, "zerodte": 1, "revticket": 2, "strangle": 2}   # strangle: 2 legs = 1 pair
+CAP = {"daytrade": 0.25, "lottery": 0.10, "trendhold": 0.50, "zerodte": 0.02, "revticket": 0.05, "strangle": 0.10, "trendhold20": 0.50}   # strangle slot B 11-24: <= 10% of equity per pair, 1 pair; revticket: 11-21, tiered in the engine: <= 5% of equity at IV <= 1.0x RV30, 2.5% at 1.0-1.1x
+MAX_OPEN = {"daytrade": 1, "trendhold": 1, "zerodte": 1, "revticket": 2, "strangle": 2, "trendhold20": 1}   # trendhold20 = 20d-switch variant (12-03); strangle: 2 legs = 1 pair
 COST = {"daytrade": 0.04, "lottery": 0.10, "zerodte": 0.10, "revticket": 0.10, "trendhold": 0.04, "strangle": 0.04}   # round-trip spread estimate
 BOOK = "/home/user/options/data/recommendations.csv"
 
