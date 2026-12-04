@@ -1,106 +1,106 @@
 
-Momentum / Weekly-Lotto Scan — 2026-12-03  |  expiry=2026-12-04 (1 DTE)  |  direction=auto  |  scope=full watchlist
+Momentum / Weekly-Lotto Scan — 2026-12-04  |  expiry=2026-12-11 (7 DTE)  |  direction=auto  |  scope=full watchlist
   daily bars only · IVR ignored by design · BS premium via realized-vol proxy
 ========================================================================================================
 Sym        Spot  Dir    RV% VolRk   ATR%   5d%  Vol×  RSI   Ign  Why
 --------------------------------------------------------------------------------------------------------
-DELL    $387.17 CALL    135    97    8.7   +30   1.5   53     8  ATR8.7%+2 vol1.5x+2 5d+30%+2 @20dHi+2
-TSLA    $429.26 CALL     75    92    4.5   +13   0.9   60     7  ATR4.5%+2 5d+13%+2 @20dHi+2 RSImom+1
-STX     $593.27 CALL    123    94    7.9   +26   0.8   56     7  ATR7.9%+2 5d+26%+2 @20dHi+2 RSImom+1
-WDC     $336.48 CALL    125    97    7.7   +23   0.9   55     7  ATR7.7%+2 5d+23%+2 @20dHi+2 RSImom+1
-COHR    $275.50 CALL    145    95    9.1   +40   1.1   61     7  ATR9.1%+2 5d+40%+2 @20dHi+2 RSImom+1
-PLTR    $184.45 CALL     75    60    5.0   +13   1.0   58     7  ATR5.0%+2 5d+13%+2 @20dHi+2 RSImom+1
-QQQ     $674.21 CALL     48    98    3.1    +6   1.3   46     6  ATR3.1%+1 vol1.3x+2 5d+6%+2 nrHi+1
-MRVL    $164.20 CALL    131    79    8.4   +25   1.2   50     6  ATR8.4%+2 vol1.2x+1 5d+25%+2 nrHi+1
-ANET    $202.12 CALL     98    95    6.6   +23   1.1   48     6  ATR6.6%+2 vol1.1x+1 5d+23%+2 nrHi+1
-VRT     $210.93 CALL    107    78    7.3   +22   1.0   51     6  ATR7.3%+2 5d+22%+2 @20dHi+2
-VST     $135.51 CALL     68    65    4.2   +12   0.7   51     6  ATR4.2%+2 5d+12%+2 @20dHi+2
-RCL     $335.76 CALL     45    40    3.7    +7   0.7   57     6  ATR3.7%+1 5d+7%+2 @20dHi+2 RSImom+1
-FCX      $54.30 CALL     72   100    5.4   +12   1.3   39     6  ATR5.4%+2 vol1.3x+2 5d+12%+2
-CAT     $600.00 CALL     59    79    4.3   +10   1.1   49     6  ATR4.3%+2 5d+10%+2 @20dHi+2
-COIN     $99.59  PUT     71    38    7.8    -4   1.1   26     6  ATR7.8%+2 vol1.1x+1 5d-4%+1 @20dLo+2
-AVGO    $343.82 CALL     87    98    5.7   +14   1.1   44     5  ATR5.7%+2 vol1.1x+1 5d+14%+2
-MU      $771.95 CALL    141   100    8.7   +28   1.3   48     5  ATR8.7%+2 vol1.3x+1 5d+28%+2
-MPWR   $1451.31 CALL    126    99    7.3   +21   1.0   50     5  ATR7.3%+2 5d+21%+2 nrHi+1
-NBIS    $116.81 CALL    175    85   11.6   +37   1.2   45     5  ATR11.6%+2 vol1.2x+1 5d+37%+2
-CRDO    $115.19 CALL    151    92   11.7    +8   1.2   39     5  ATR11.7%+2 vol1.2x+1 5d+8%+2
-TSM     $378.86 CALL     90   100    6.0   +11   1.3   44     5  ATR6.0%+2 vol1.3x+1 5d+11%+2
-NUE     $263.09 CALL     48   100    3.5    +6   1.1   52     5  ATR3.5%+1 vol1.1x+1 5d+6%+2 nrHi+1
-SPY     $739.60 CALL     32    97    2.1    +3   1.3   43     4  vol1.3x+2 5d+3%+1 nrHi+1
-NVDA    $151.17 CALL    128    99    8.5    +1   1.7   43     4  ATR8.5%+2 vol1.7x+2
-AAPL    $345.05  PUT     20    35    2.1    -3   1.0   39     4  5d-3%+1 @20dLo+2 RSImom+1
-NVTS      $8.98 CALL    156    75    9.7   +32   0.9   46     4  ATR9.7%+2 5d+32%+2
-SMCI     $26.40 CALL    103    49    7.4   +13   0.9   48     4  ATR7.4%+2 5d+13%+2
-ASML   $1370.09 CALL     71    86    5.1    +5   1.1   39     4  ATR5.1%+2 5d+5%+2
-CEG     $266.60 CALL     65    89    4.5   +13   1.0   43     4  ATR4.5%+2 5d+13%+2
-LLY    $1378.30  PUT     32    35    2.8    -1   1.1   41     4  ATR2.8%+1 vol1.1x+1 nrLo+1 RSImom+1
-NVO      $41.67 CALL     34    19    2.7    +2   0.8   55     4  ATR2.7%+1 @20dHi+2 RSImom+1
-GS      $846.55 CALL     47    88    3.5    +6   1.2   37     4  ATR3.5%+1 vol1.2x+1 5d+6%+2
-MSFT    $468.65  PUT     26    27    3.4    -4   1.1   21     3  ATR3.4%+1 5d-4%+1 @20dLo+2 RSIexh-1
-AMZN    $259.33 CALL     40    51    4.0    +6   1.1   45     3  ATR4.0%+1 5d+6%+2
-META    $632.66 CALL     49    82    3.9    +4   0.8   52     3  ATR3.9%+1 5d+4%+1 nrHi+1
-HIMS     $15.18 CALL    105    55    6.8    +4   0.8   18     3  ATR6.8%+2 5d+4%+1
-MAR     $425.78 CALL     21    21    1.9    +2   0.9   52     3  5d+2%+1 @20dHi+2
-V       $429.55 CALL     25    54    2.0    +1   1.1   56     3  @20dHi+2 RSImom+1
-BKNG    $148.34  PUT     29    30    3.3    -1   0.9   26     2  ATR3.3%+1 nrLo+1
-MA      $662.58 CALL     23    44    2.0    +0   1.0   54     2  @20dHi+2
-NFLX     $59.01  PUT     30    32    3.2    -1   1.0   37     2  ATR3.2%+1 RSImom+1
-HLT     $371.84 CALL     20    24    2.0    +2   0.9   49     1  nrHi+1
-AXP     $313.75 CALL     22    26    2.1    +0   0.9   46     1  nrHi+1
+NVDA    $138.81  PUT    127    98    9.4    -8   1.7   40     7  ATR9.4%+2 vol1.7x+2 5d-8%+2 RSImom+1
+CRDO    $102.25  PUT    139    80   13.1   -12   1.2   37     7  ATR13.1%+2 vol1.2x+1 5d-12%+2 nrLo+1 RSImom+1
+NUE     $274.16 CALL     38    62    3.3    +7   1.1   66     7  ATR3.3%+1 vol1.1x+1 5d+7%+2 @20dHi+2 RSImom+1
+COIN     $91.32  PUT     69    36    8.6   -15   1.3   24     7  ATR8.6%+2 vol1.3x+1 5d-15%+2 @20dLo+2
+DELL    $355.17 CALL    121    84    9.2   +12   1.6   52     6  ATR9.2%+2 vol1.6x+2 5d+12%+2
+MSFT    $450.00  PUT     26    27    3.6    -9   1.1   16     5  ATR3.6%+1 vol1.1x+1 5d-9%+2 @20dLo+2 RSIexh-1
+TSLA    $410.65 CALL     63    67    4.7    +3   1.0   57     5  ATR4.7%+2 5d+3%+1 nrHi+1 RSImom+1
+MRVL    $151.91 CALL    115    66    9.0    +8   1.3   48     5  ATR9.0%+2 vol1.3x+1 5d+8%+2
+MU      $727.08 CALL    123    81    9.3   +12   1.3   46     5  ATR9.3%+2 vol1.3x+1 5d+12%+2
+COHR    $244.30 CALL    139    90   10.5    +9   1.1   56     5  ATR10.5%+2 5d+9%+2 RSImom+1
+NBIS    $101.65 CALL    170    80   13.0   +14   1.2   44     5  ATR13.0%+2 vol1.2x+1 5d+14%+2
+ANET    $196.05 CALL     88    82    6.6   +12   1.2   49     5  ATR6.6%+2 vol1.2x+1 5d+12%+2
+LLY    $1424.07 CALL     29    28    2.8    +2   1.1   47     5  ATR2.8%+1 vol1.1x+1 5d+2%+1 @20dHi+2
+FCX      $54.06 CALL     67    90    5.4    +6   1.3   40     5  ATR5.4%+2 vol1.3x+1 5d+6%+2
+PLTR    $177.92 CALL     65    49    5.2    +3   1.0   56     5  ATR5.2%+2 5d+3%+1 nrHi+1 RSImom+1
+AAPL    $345.87  PUT     19    31    2.1    -4   1.1   38     4  5d-4%+1 @20dLo+2 RSImom+1
+STX     $543.12 CALL    107    74    9.0    +7   0.8   52     4  ATR9.0%+2 5d+7%+2
+WDC     $315.64 CALL    104    73    8.2    +8   0.9   54     4  ATR8.2%+2 5d+8%+2
+NVTS      $8.09 CALL    144    66   10.6   +11   0.9   45     4  ATR10.6%+2 5d+11%+2
+MPWR   $1339.74 CALL    123    96    8.1    +6   1.1   48     4  ATR8.1%+2 5d+6%+2
+VRT     $191.54 CALL     94    65    8.1    +7   1.0   46     4  ATR8.1%+2 5d+7%+2
+ASML   $1323.35  PUT     63    70    5.3    -0   1.1   36     4  ATR5.3%+2 vol1.1x+1 RSImom+1
+VST     $129.05 CALL     65    60    4.5    +5   0.7   46     4  ATR4.5%+2 5d+5%+2
+CAT     $586.44 CALL     53    67    4.3    +4   1.1   47     4  ATR4.3%+2 5d+4%+1 nrHi+1
+NFLX     $57.98  PUT     30    34    3.4    -5   1.0   35     4  ATR3.4%+1 5d-5%+1 nrLo+1 RSImom+1
+QQQ     $654.41 CALL     43    84    3.2    +1   1.3   44     3  ATR3.2%+1 vol1.3x+2
+AVGO    $317.18 CALL     82    91    6.3    +2   1.2   42     3  ATR6.3%+2 vol1.2x+1
+SMCI     $24.53 CALL    100    46    8.2    +3   0.9   42     3  ATR8.2%+2 5d+3%+1
+TSM     $358.41 CALL     81    87    6.4    +1   1.3   41     3  ATR6.4%+2 vol1.3x+1
+CEG     $248.05 CALL     68    96    5.0    +4   1.0   36     3  ATR5.0%+2 5d+4%+1
+NVO      $41.23 CALL     30    13    2.7    +0   0.8   48     3  ATR2.7%+1 @20dHi+2
+RCL     $329.62 CALL     43    37    3.8    +5   0.8   53     3  ATR3.8%+1 5d+5%+1 nrHi+1
+AXP     $309.04  PUT     21    24    2.3    -2   0.9   39     3  5d-2%+1 nrLo+1 RSImom+1
+SPY     $728.08  PUT     28    81    2.1    -0   1.3   40     2  vol1.3x+1 RSImom+1
+AMZN    $254.52 CALL     40    51    4.1    +0   1.1   43     2  ATR4.1%+2
+META    $625.70  PUT     48    77    4.0    -1   0.8   46     2  ATR4.0%+2
+HIMS     $14.87  PUT    102    52    6.9    -1   0.8   19     2  ATR6.9%+2 nrLo+1 RSIexh-1
+MAR     $423.03 CALL     20    16    1.9    +0   0.9   51     2  @20dHi+2
+V       $430.97 CALL     22    38    2.0    +0   1.1   54     2  @20dHi+2
+MA      $668.06 CALL     20    32    2.0    +0   1.0   53     2  @20dHi+2
+GS      $819.50 CALL     42    74    3.7    +1   1.2   32     2  ATR3.7%+1 vol1.2x+1
+HLT     $369.84 CALL     19    20    2.0    +0   1.0   47     1  nrHi+1
+BKNG    $150.50 CALL     30    34    3.3    +0   0.9   34     1  ATR3.3%+1
 
 ========================================================================================================
 STRIKE LADDERS — top 10 by ignition  (premium = per contract, ballpark)
-expected 1σ move over 1 days shown per name
+expected 1σ move over 7 days shown per name
 
-  DELL  CALL  spot $387.17  | RV 135%  ATR 8.7%  ign 8  | 1σ move ±$33 (±8.5%)
-      ATM       C385.0    -0.6% OTM   ~$   1201/contract   P(ITM)~51.8%
-      1σ        C420.0     8.5% OTM   ~$    176/contract   P(ITM)~11.8%
-      2σ-lotto  C455.0    17.5% OTM   ~$     11/contract   P(ITM)~ 1.0%
+  NVDA  PUT  spot $138.81  | RV 127%  ATR 9.4%  ign 7  | 1σ move ±$29 (±21.1%)
+      ATM       P140.0    -0.9% OTM   ~$   1027/contract   P(ITM)~55.2%
+      1σ        P110.0    20.8% OTM   ~$     92/contract   P(ITM)~10.7%
+      2σ-lotto  P80.0     42.4% OTM   ~$      0/contract   P(ITM)~ 0.1%
 
-  TSLA  CALL  spot $429.26  | RV 75%  ATR 4.5%  ign 7  | 1σ move ±$20 (±4.7%)
-      ATM       C430.0     0.2% OTM   ~$    641/contract   P(ITM)~47.6%
-      1σ        C450.0     4.8% OTM   ~$     98/contract   P(ITM)~11.2%
-      2σ-lotto  C470.0     9.5% OTM   ~$      6/contract   P(ITM)~ 1.0%
+  CRDO  PUT  spot $102.25  | RV 139%  ATR 13.1%  ign 7  | 1σ move ±$24 (±23.1%)
+      ATM       P102.5    -0.2% OTM   ~$    791/contract   P(ITM)~54.2%
+      1σ        P79.0     22.7% OTM   ~$     71/contract   P(ITM)~10.6%
+      2σ-lotto  P55.0     46.2% OTM   ~$      0/contract   P(ITM)~ 0.1%
 
-  STX  CALL  spot $593.27  | RV 123%  ATR 7.9%  ign 7  | 1σ move ±$46 (±7.8%)
-      ATM       C590.0    -0.6% OTM   ~$   1696/contract   P(ITM)~52.2%
-      1σ        C640.0     7.9% OTM   ~$    236/contract   P(ITM)~11.4%
-      2σ-lotto  C690.0    16.3% OTM   ~$     14/contract   P(ITM)~ 0.9%
+  NUE  CALL  spot $274.16  | RV 38%  ATR 3.3%  ign 7  | 1σ move ±$17 (±6.3%)
+      ATM       C275.0     0.3% OTM   ~$    541/contract   P(ITM)~47.3%
+      1σ        C290.0     5.8% OTM   ~$    109/contract   P(ITM)~13.8%
+      2σ-lotto  C310.0    13.1% OTM   ~$      5/contract   P(ITM)~ 0.9%
 
-  WDC  CALL  spot $336.48  | RV 125%  ATR 7.7%  ign 7  | 1σ move ±$27 (±7.9%)
-      ATM       C335.0    -0.4% OTM   ~$    954/contract   P(ITM)~51.4%
-      1σ        C365.0     8.5% OTM   ~$    118/contract   P(ITM)~10.1%
-      2σ-lotto  C390.0    15.9% OTM   ~$     10/contract   P(ITM)~ 1.1%
+  COIN  PUT  spot $91.32  | RV 69%  ATR 8.6%  ign 7  | 1σ move ±$11 (±11.5%)
+      ATM       P91.0      0.4% OTM   ~$    329/contract   P(ITM)~50.1%
+      1σ        P81.0     11.3% OTM   ~$     41/contract   P(ITM)~11.3%
+      2σ-lotto  P70.0     23.3% OTM   ~$      1/contract   P(ITM)~ 0.3%
 
-  COHR  CALL  spot $275.50  | RV 145%  ATR 9.1%  ign 7  | 1σ move ±$25 (±9.1%)
-      ATM       C275.0    -0.2% OTM   ~$    859/contract   P(ITM)~49.5%
-      1σ        C300.0     8.9% OTM   ~$    143/contract   P(ITM)~12.3%
-      2σ-lotto  C325.0    18.0% OTM   ~$     12/contract   P(ITM)~ 1.3%
+  DELL  CALL  spot $355.17  | RV 121%  ATR 9.2%  ign 6  | 1σ move ±$71 (±20.1%)
+      ATM       C355.0    -0.0% OTM   ~$   2388/contract   P(ITM)~47.0%
+      1σ        C425.0    19.7% OTM   ~$    473/contract   P(ITM)~12.5%
+      2σ-lotto  C500.0    40.8% OTM   ~$     53/contract   P(ITM)~ 1.7%
 
-  PLTR  CALL  spot $184.45  | RV 75%  ATR 5.0%  ign 7  | 1σ move ±$9 (±4.7%)
-      ATM       C185.0     0.3% OTM   ~$    264/contract   P(ITM)~46.3%
-      1σ        C192.5     4.4% OTM   ~$     53/contract   P(ITM)~13.5%
-      2σ-lotto  C202.5     9.8% OTM   ~$      2/contract   P(ITM)~ 0.8%
+  MSFT  PUT  spot $450.00  | RV 26%  ATR 3.6%  ign 5  | 1σ move ±$20 (±4.4%)
+      ATM       P450.0     0.0% OTM   ~$    633/contract   P(ITM)~49.8%
+      1σ        P430.0     4.4% OTM   ~$     77/contract   P(ITM)~10.4%
+      2σ-lotto  P410.0     8.9% OTM   ~$      2/contract   P(ITM)~ 0.5%
 
-  QQQ  CALL  spot $674.21  | RV 48%  ATR 3.1%  ign 6  | 1σ move ±$21 (±3.0%)
-      ATM       C670.0    -0.6% OTM   ~$    915/contract   P(ITM)~59.5%
-      1σ        C690.0     2.3% OTM   ~$    170/contract   P(ITM)~17.8%
-      2σ-lotto  C720.0     6.8% OTM   ~$      3/contract   P(ITM)~ 0.5%
+  TSLA  CALL  spot $410.65  | RV 63%  ATR 4.7%  ign 5  | 1σ move ±$43 (±10.5%)
+      ATM       C410.0    -0.2% OTM   ~$   1472/contract   P(ITM)~49.4%
+      1σ        C455.0    10.8% OTM   ~$    224/contract   P(ITM)~11.2%
+      2σ-lotto  C495.0    20.5% OTM   ~$     23/contract   P(ITM)~ 1.5%
 
-  MRVL  CALL  spot $164.20  | RV 131%  ATR 8.4%  ign 6  | 1σ move ±$14 (±8.3%)
-      ATM       C165.0     0.5% OTM   ~$    414/contract   P(ITM)~45.9%
-      1σ        C177.5     8.1% OTM   ~$     76/contract   P(ITM)~12.2%
-      2σ-lotto  C192.5    17.2% OTM   ~$      4/contract   P(ITM)~ 1.0%
+  MRVL  CALL  spot $151.91  | RV 115%  ATR 9.0%  ign 5  | 1σ move ±$29 (±19.1%)
+      ATM       C152.5     0.4% OTM   ~$    939/contract   P(ITM)~46.1%
+      1σ        C180.0    18.5% OTM   ~$    193/contract   P(ITM)~12.7%
+      2σ-lotto  C210.0    38.2% OTM   ~$     22/contract   P(ITM)~ 1.7%
 
-  ANET  CALL  spot $202.12  | RV 98%  ATR 6.6%  ign 6  | 1σ move ±$12 (±6.2%)
-      ATM       C202.5     0.2% OTM   ~$    396/contract   P(ITM)~47.6%
-      1σ        C215.0     6.4% OTM   ~$     60/contract   P(ITM)~11.0%
-      2σ-lotto  C227.5    12.6% OTM   ~$      4/contract   P(ITM)~ 1.0%
+  MU  CALL  spot $727.08  | RV 123%  ATR 9.3%  ign 5  | 1σ move ±$148 (±20.4%)
+      ATM       C730.0     0.4% OTM   ~$   4810/contract   P(ITM)~45.9%
+      1σ        C880.0    21.0% OTM   ~$    893/contract   P(ITM)~11.4%
+      2σ-lotto  C1020.0   40.3% OTM   ~$    127/contract   P(ITM)~ 1.9%
 
-  VRT  CALL  spot $210.93  | RV 107%  ATR 7.3%  ign 6  | 1σ move ±$14 (±6.7%)
-      ATM       C210.0    -0.4% OTM   ~$    519/contract   P(ITM)~52.1%
-      1σ        C225.0     6.7% OTM   ~$     76/contract   P(ITM)~11.9%
-      2σ-lotto  C240.0    13.8% OTM   ~$      5/contract   P(ITM)~ 1.0%
+  COHR  CALL  spot $244.30  | RV 139%  ATR 10.5%  ign 5  | 1σ move ±$57 (±23.2%)
+      ATM       C245.0     0.3% OTM   ~$   1855/contract   P(ITM)~45.7%
+      1σ        C300.0    22.8% OTM   ~$    386/contract   P(ITM)~12.4%
+      2σ-lotto  C360.0    47.4% OTM   ~$     48/contract   P(ITM)~ 1.8%
 
 ========================================================================================================
 READ: ignition ranks momentum capacity, NOT a buy signal. ATM = most delta /
