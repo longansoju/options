@@ -11,10 +11,12 @@ name: Daily scan snapshot
 # in the Actions tab to trigger it manually (manual runs do the full post-close set).
 
 on:
-  schedule:
-    # GitHub cron is UTC and does NOT follow DST (~1h drift across the year).
-    - cron: "0 15 * * 1-5"    # ~10am EST / 11am EDT — morning momentum confirmation
-    - cron: "15 21 * * 1-5"   # ~4:15pm EST / 5:15pm EDT — post-close full snapshot
+  # PAUSED 2026-12-06 (user: "lets stop it for now ... focus on getting v2 up first").
+  # To resume, restore the schedule block below.
+  # schedule:
+  #   # GitHub cron is UTC and does NOT follow DST (~1h drift across the year).
+  #   - cron: "0 15 * * 1-5"    # ~10am EST / 11am EDT — morning momentum confirmation
+  #   - cron: "15 21 * * 1-5"   # ~4:15pm EST / 5:15pm EDT — post-close full snapshot
   workflow_dispatch: {}
 
 permissions:
